@@ -1,0 +1,55 @@
+import Link from "next/link"
+import Image from "next/image"
+
+const services = [
+  {
+    title: "Aanbouw prefab",
+    image: "/images/aanbouw-prefab.jpg",
+    href: "/aanbouw/prefab",
+  },
+  {
+    title: "Aanbouw traditioneel",
+    image: "/images/aanbouw-traditioneel.jpg",
+    href: "/aanbouw/traditioneel",
+  },
+  {
+    title: "Dakopbouw",
+    image: "/images/dakopbouw.jpg",
+    href: "/opbouw/prefab",
+  },
+  {
+    title: "Dakkapel",
+    image: "/images/dakkapel.jpg",
+    href: "/opbouw/dakkapel",
+  },
+]
+
+export function ServicesGrid() {
+  return (
+    <section className="py-8 pb-16 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
+          {services.map((service) => (
+            <Link
+              key={service.title}
+              href={service.href}
+              className="group flex flex-col items-center text-center"
+            >
+              <div className="relative mb-4 aspect-square w-full max-w-[280px]">
+                <Image
+                  src={service.image || "/placeholder.svg"}
+                  alt={service.title}
+                  fill
+                  className="object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <h3 className="text-lg font-bold text-foreground md:text-xl">
+                {service.title}
+              </h3>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
