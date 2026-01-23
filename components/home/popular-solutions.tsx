@@ -30,7 +30,7 @@ export function Solutions() {
   return (
     <section className="py-8 pb-16 bg-background">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-8">
           {services.map((service) => (
             <Link
               key={service.title}

@@ -121,14 +121,8 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-1">
           <div className="flex flex-col items-start">
-            <span className="text-xs font-bold text-[#0077be] leading-none">DE</span>
-            <span className="text-xl font-bold text-[#0077be] leading-tight tracking-tight">AANBOUW</span>
-            <span className="text-xl font-bold text-[#0077be] leading-tight tracking-tight">EXPERT</span>
+            <span className="text-4xl font-bold text-[#0077be] leading-tight tracking-tight">KM aanbouw</span>
           </div>
-          <svg viewBox="0 0 50 50" className="h-12 w-12 ml-1" fill="#0077be">
-            <path d="M10 45 L10 25 L25 10 L40 25 L40 45 L28 45 L28 32 L22 32 L22 45 Z" />
-            <rect x="30" y="30" width="6" height="10" />
-          </svg>
         </Link>
 
         {/* Desktop Navigation */}

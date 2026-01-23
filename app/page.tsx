@@ -15,14 +15,14 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             {/* Left Content */}
             <div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-8">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-8">
                 Aanbouw, opbouw of dakkapel? KM Aanbouw regelt extra ruimte — door heel Nederland.
               </h1>
               <p className="text-muted-foreground">
                   Meer licht, meer ruimte en meer wooncomfort zonder verhuizen. KM Aanbouw bouwt aanbouwen, uitbouwen, dakopbouwen en dakkapellen voor woningen door heel Nederland. Van eerste idee tot oplevering: één aanspreekpunt, duidelijke planning en een resultaat dat klopt.
               </p>
               {/* Buttons */}
-              <div className="flex flex-wrap gap-4 mb-8">
+              <div className="flex flex-wrap gap-4 my-8">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center bg-[#f26522] hover:bg-[#e55511] text-white font-semibold px-8 py-4 rounded-full transition-colors"
