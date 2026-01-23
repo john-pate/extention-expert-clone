@@ -6,6 +6,9 @@ import { ServicesGrid } from "@/components/home/services-grid"
 import { ExpertsSection } from "@/components/home/experts-section"
 import { CTABanner } from "@/components/cta-banner"
 import { FeaturesBanner } from "@/components/features-banner"
+import { TestimonialsSection } from "@/components/home/testimonials-section"
+import { FAQSection } from "@/components/home/faq-section"
+import { QuoteCardsSection } from "@/components/home/quote-cards-section"
 
 export const metadata: Metadata = {
   title: "Prefab Aanbouw | De Aanbouw Expert",
@@ -143,10 +146,12 @@ export default function PrefabAanbouwPage() {
         </div>
       </section>
 
-      <CTABanner />
-
       <ExpertsSection />
       <ServicesGrid />
+      <CTABanner />
+      <TestimonialsSection />
+      <QuoteCardsSection />
+      <FAQSection />
     </>
   )
 }

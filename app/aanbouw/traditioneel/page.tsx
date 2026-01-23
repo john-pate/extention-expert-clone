@@ -2,15 +2,9 @@ import Link from "next/link"
 import Image from "next/image"
 import { Star } from "lucide-react"
 import type { Metadata } from "next"
-import { ServicesGrid } from "@/components/home/services-grid"
+import { FAQSection } from "@/components/home/faq-section"
 import { ExpertsSection } from "@/components/home/experts-section"
-import { CTABanner } from "@/components/cta-banner"
 import { FeaturesBanner } from "@/components/features-banner"
-
-export const metadata: Metadata = {
-  title: "Traditionele Aanbouw | De Aanbouw Expert",
-  description: "Traditionele aanbouw op maat. Klassiek vakmanschap voor uw woning. Vraag nu een gratis offerte aan.",
-}
 
 export default function TraditioneleAanbouwPage() {
   return (
@@ -91,15 +85,15 @@ export default function TraditioneleAanbouwPage() {
 
               <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
                 <p>
-                  Een traditionele aanbouw biedt onbeperkte mogelijkheden qua ontwerp en materialen. 
-                  In tegenstelling tot prefab, wordt een traditionele aanbouw volledig op maat gemaakt 
-                  voor uw specifieke woning en wensen. Dit betekent dat u kunt kiezen uit alle 
+                  Een traditionele aanbouw biedt onbeperkte mogelijkheden qua ontwerp en materialen.
+                  In tegenstelling tot prefab, wordt een traditionele aanbouw volledig op maat gemaakt
+                  voor uw specifieke woning en wensen. Dit betekent dat u kunt kiezen uit alle
                   beschikbare materialen zoals hout, steen, glas en combinaties hiervan.
                 </p>
                 <p>
-                  Bij traditioneel bouwen werken onze ervaren vakmensen ter plaatse aan uw aanbouw. 
-                  Dit maakt het mogelijk om tijdens de bouw nog aanpassingen te doen en zorgt voor 
-                  een perfecte aansluiting op uw bestaande woning. De Aanbouw Expert begeleidt u 
+                  Bij traditioneel bouwen werken onze ervaren vakmensen ter plaatse aan uw aanbouw.
+                  Dit maakt het mogelijk om tijdens de bouw nog aanpassingen te doen en zorgt voor
+                  een perfecte aansluiting op uw bestaande woning. De Aanbouw Expert begeleidt u
                   door het hele proces, van ontwerp tot oplevering.
                 </p>
               </div>
@@ -126,12 +120,9 @@ export default function TraditioneleAanbouwPage() {
         </div>
       </section>
 
-      <CTABanner 
-        title="Heeft u specifieke wensen voor uw aanbouw? De Aanbouw Expert levert maatwerk."
-      />
-
       <ExpertsSection />
-      <ServicesGrid />
+      <FAQSection />
+
     </>
   )
 }

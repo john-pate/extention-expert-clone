@@ -2,10 +2,9 @@ import Link from "next/link"
 import Image from "next/image"
 import { Star } from "lucide-react"
 import type { Metadata } from "next"
-import { ServicesGrid } from "@/components/home/services-grid"
 import { ExpertsSection } from "@/components/home/experts-section"
-import { CTABanner } from "@/components/cta-banner"
 import { FeaturesBanner } from "@/components/features-banner"
+import { FAQSection } from "@/components/home/faq-section"
 
 export const metadata: Metadata = {
   title: "Prefab Uitbouw | De Aanbouw Expert",
@@ -94,13 +93,13 @@ export default function UitbouwPage() {
 
               <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
                 <p>
-                  Met een uitbouw vergroot u een bestaande ruimte in uw woning. Denk aan een grotere 
-                  woonkamer, keuken of slaapkamer. Een prefab uitbouw is snel geplaatst en zorgt voor 
+                  Met een uitbouw vergroot u een bestaande ruimte in uw woning. Denk aan een grotere
+                  woonkamer, keuken of slaapkamer. Een prefab uitbouw is snel geplaatst en zorgt voor
                   minimale overlast tijdens de bouwperiode.
                 </p>
                 <p>
-                  Een uitbouw is vaak vergunningsvrij tot 4 meter diepte. Dit betekent dat u snel aan 
-                  de slag kunt zonder lange procedures. De waarde van uw woning stijgt direct en u 
+                  Een uitbouw is vaak vergunningsvrij tot 4 meter diepte. Dit betekent dat u snel aan
+                  de slag kunt zonder lange procedures. De waarde van uw woning stijgt direct en u
                   geniet meteen van extra woonruimte en lichtinval.
                 </p>
               </div>
@@ -126,13 +125,8 @@ export default function UitbouwPage() {
           </div>
         </div>
       </section>
-
-      <CTABanner 
-        title="Heeft u specifieke wensen voor uw uitbouw? De Aanbouw Expert levert maatwerk."
-      />
-
       <ExpertsSection />
-      <ServicesGrid />
+      <FAQSection />
     </>
   )
 }
