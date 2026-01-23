@@ -5,8 +5,8 @@ import { ArrowRight, CheckCircle, ArrowDownToLine, Wine, Home, Thermometer } fro
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Kelder | De Aanbouw Expert",
-  description: "Een kelder onder uw woning. Extra ruimte zonder uw tuin te verkleinen. Vraag nu een gratis offerte aan.",
+  title: "Aanbouw Expert Leiden | Aanbouw, Uitbouw & Dakkapel",
+  description: "De Aanbouw Expert in Leiden. Specialist in aanbouw, uitbouw, dakkapel en opbouw. Vraag nu een gratis offerte aan voor uw project in Leiden.",
 }
 
 const benefits = [

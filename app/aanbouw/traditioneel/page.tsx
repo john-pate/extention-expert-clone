@@ -3,7 +3,7 @@ import Image from "next/image"
 import { Star } from "lucide-react"
 import type { Metadata } from "next"
 import { FAQSection } from "@/components/home/faq-section"
-import { ExpertsSection } from "@/components/home/experts-section"
+import { ExpertsSection } from "@/components/home/step-section"
 import { FeaturesBanner } from "@/components/features-banner"
 
 export default function TraditioneleAanbouwPage() {

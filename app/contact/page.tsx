@@ -34,20 +34,6 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-foreground text-background py-20">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl text-center">
-            <h1 className="mb-6 text-4xl font-bold md:text-5xl text-balance">
-              Contact opnemen
-            </h1>
-            <p className="text-lg text-background/80">
-              Neem contact met ons op voor een vrijblijvende offerte of advies
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Info & Form */}
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2">

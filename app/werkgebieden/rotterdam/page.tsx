@@ -5,8 +5,8 @@ import { ArrowRight, CheckCircle, Car, Shield, Wrench, Package } from "lucide-re
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Garage | De Aanbouw Expert",
-  description: "Een garage aan uw woning. Bescherm uw auto en creëer extra opbergruimte. Vraag nu een gratis offerte aan.",
+  title: "Aanbouw Expert Rotterdam | Aanbouw, Uitbouw & Dakkapel",
+  description: "De Aanbouw Expert in Rotterdam. Specialist in aanbouw, uitbouw, dakkapel en opbouw. Vraag nu een gratis offerte aan voor uw project in Rotterdam.",
 }
 
 const benefits = [

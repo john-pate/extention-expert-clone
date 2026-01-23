@@ -3,40 +3,38 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Check } from "lucide-react"
 
-export function HeroSection() {
+export function ReasonSection() {
   return (
     <section className="py-12 lg:py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           {/* Left Content */}
           <div className="max-w-xl">
-            <p className="mb-2 text-lg font-medium text-[#f26522] italic">
-              Aanbouw plaatsen bij de Aanbouw Expert
-            </p>
             <h1 className="mb-8 text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl text-balance">
-              Kies voor kwaliteit en duurzaamheid
+              Waarom KM Aanbouw
             </h1>
             <ul className="mb-8 flex flex-col gap-4">
               <li className="flex items-start gap-3">
                 <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" strokeWidth={3} />
-                <span className="text-muted-foreground">Ontwerp zelf je aanbouw of vraag vrijblijvend een offerte aan</span>
+                <span className="text-muted-foreground">Heldere offerte en realistische planning</span>
               </li>
               <li className="flex items-start gap-3">
                 <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" strokeWidth={3} />
-                <span className="text-muted-foreground">Wij nemen contact met u op om uw wensen te bespreken</span>
+                <span className="text-muted-foreground">Meedenken over indeling, lichtinval en isolatie</span>
               </li>
               <li className="flex items-start gap-3">
                 <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" strokeWidth={3} />
-                <span className="text-muted-foreground">Binnen een week staat je aanbouw</span>
+                <span className="text-muted-foreground">Mogelijk als prefab (sneller) of traditioneel maatwerk</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" strokeWidth={3} />
+                <span className="text-muted-foreground">Focus op comfort: isolatie, ventilatie, passende beglazing (HR++/triple waar passend)</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" strokeWidth={3} />
+                <span className="text-muted-foreground">Netjes werken: bescherming, korte lijnen en duidelijke afspraken</span>
               </li>
             </ul>
-            <Button 
-              size="lg" 
-              asChild 
-              className="bg-foreground text-background hover:bg-foreground/90 rounded-sm px-8"
-            >
-              <Link href="/contact">Offerte aanvragen</Link>
-            </Button>
           </div>
 
           {/* Right - Project Images Grid */}

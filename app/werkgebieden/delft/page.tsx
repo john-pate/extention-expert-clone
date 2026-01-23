@@ -5,8 +5,8 @@ import { ArrowRight, CheckCircle, ChefHat, Users, Sun, Home } from "lucide-react
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Keuken Uitbreiding | De Aanbouw Expert",
-  description: "Vergroot uw keuken met een aanbouw of uitbouw. Meer ruimte voor koken en samenzijn. Vraag nu een gratis offerte aan.",
+  title: "Aanbouw Expert Delft | Aanbouw, Uitbouw & Dakkapel",
+  description: "De Aanbouw Expert in Delft. Specialist in aanbouw, uitbouw, dakkapel en opbouw. Vraag nu een gratis offerte aan voor uw project in Delft.",
 }
 
 const benefits = [

@@ -2,7 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Star } from "lucide-react"
 import type { Metadata } from "next"
-import { ExpertsSection } from "@/components/home/experts-section"
+import { ExpertsSection } from "@/components/home/step-section"
 import { FeaturesBanner } from "@/components/features-banner"
 import { FAQSection } from "@/components/home/faq-section"
 

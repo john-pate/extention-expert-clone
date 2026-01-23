@@ -3,28 +3,30 @@ import Image from "next/image"
 
 const services = [
   {
-    title: "Aanbouw prefab",
+    title: "Aanbouw / uitbouw (achter, zij of hoek)",
+    description: "meer leefruimte, grotere keuken of extra kamer",
     image: "/images/aanbouw-prefab.jpg",
     href: "/aanbouw/prefab",
   },
   {
-    title: "Aanbouw traditioneel",
+    title: "Dakopbouw",
+    description: "een volledige extra verdieping of extra slaapkamers",
     image: "/images/aanbouw-traditioneel.jpg",
     href: "/aanbouw/traditioneel",
   },
   {
-    title: "Dakopbouw",
+    title: "Dakkapel",
+    description: "snel meer licht en stahoogte op zolder",
     image: "/images/dakopbouw.jpg",
     href: "/opbouw/prefab",
-  },
-  {
-    title: "Dakkapel",
-    image: "/images/dakkapel.jpg",
-    href: "/opbouw/dakkapel",
   },
 ]
 
 export function ServicesGrid() {
+  return <Solutions />
+}
+
+export function Solutions() {
   return (
     <section className="py-8 pb-16 bg-background">
       <div className="container mx-auto px-4">
@@ -46,6 +48,7 @@ export function ServicesGrid() {
               <h3 className="text-lg font-bold text-foreground md:text-xl">
                 {service.title}
               </h3>
+              <p className="text-muted-foreground">{service.description}</p>
             </Link>
           ))}
         </div>

@@ -4,8 +4,8 @@ import { Star } from "lucide-react"
 import type { Metadata } from "next"
 import { FeaturesBanner } from "@/components/features-banner"
 import { CTABanner } from "@/components/cta-banner"
-import { ExpertsSection } from "@/components/home/experts-section"
-import { ServicesGrid } from "@/components/home/services-grid"
+import { ExpertsSection } from "@/components/home/step-section"
+import { ServicesGrid } from "@/components/home/popular-solutions"
 
 export const metadata: Metadata = {
   title: "Dakkapel Laten Plaatsen | De Aanbouw Expert",

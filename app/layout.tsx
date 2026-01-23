@@ -1,17 +1,17 @@
 import React from "react"
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
-import { Header } from '@/components/header'
-import { Footer } from '@/components/footer'
+import type { Metadata } from "next"
+import { Inter } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import "./globals.css"
+import { LayoutWrapper } from "@/components/layout-wrapper"
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: 'De Aanbouw Expert | Aanbouw, Uitbouw & Dakopbouw',
-  description: 'Specialisten in aanbouw, uitbouw en dakopbouw. Prefab en traditionele bouw. Binnen een week staat je aanbouw. Vraag nu een gratis offerte aan.',
-  keywords: 'aanbouw, uitbouw, dakopbouw, prefab aanbouw, dakkapel, verbouwing, aannemer',
+  title: "KM Aanbouw | Aanbouw, Opbouw & Dakkapel in heel Nederland",
+  description:
+    "Meer ruimte nodig? KM Aanbouw realiseert prefab en traditionele aanbouwen, dakopbouwen en dakkapellen. Snel gebouwd, strak afgewerkt. Gratis offerte.",
+  keywords: "",
     generator: 'v0.app'
 }
 
@@ -23,9 +23,7 @@ export default function RootLayout({
   return (
     <html lang="nl">
       <body className={`${inter.className} antialiased`}>
-        <Header />
-        <main className="pt-20">{children}</main>
-        <Footer />
+        <LayoutWrapper>{children}</LayoutWrapper>
         <Analytics />
       </body>
     </html>

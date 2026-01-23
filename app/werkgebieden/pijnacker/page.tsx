@@ -5,8 +5,8 @@ import { ArrowRight, CheckCircle, Sun, Leaf, Home, Thermometer } from "lucide-re
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Serre | De Aanbouw Expert",
-  description: "Een serre aan uw woning. Geniet van extra licht en ruimte. Vraag nu een gratis offerte aan.",
+  title: "Aanbouw Expert Pijnacker | Aanbouw, Uitbouw & Dakkapel",
+  description: "De Aanbouw Expert in Pijnacker. Specialist in aanbouw, uitbouw, dakkapel en opbouw. Vraag nu een gratis offerte aan voor uw project in Pijnacker.",
 }
 
 const benefits = [

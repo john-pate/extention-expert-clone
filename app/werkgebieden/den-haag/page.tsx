@@ -5,8 +5,8 @@ import { ArrowRight, CheckCircle, Eye, Sun, Gem, Home } from "lucide-react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Erker | De Aanbouw Expert",
-  description: "Een erker aan uw woning. Klassieke uitbouw met karakter en extra ruimte. Vraag nu een gratis offerte aan.",
+  title: "Aanbouw Expert Den Haag | Aanbouw, Uitbouw & Dakkapel",
+  description: "De Aanbouw Expert in Den Haag. Specialist in aanbouw, uitbouw, dakkapel en opbouw. Vraag nu een gratis offerte aan voor uw project in Den Haag.",
 }
 
 const benefits = [

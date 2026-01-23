@@ -408,7 +408,7 @@ export function Header() {
             asChild 
             className="ml-4 bg-gray-900 hover:bg-gray-800 text-white rounded-md px-6"
           >
-            <Link href="/contact">Gratis offerte</Link>
+            <Link href="/gratis-offerte">Gratis offerte</Link>
           </Button>
         </nav>
 
@@ -597,7 +597,7 @@ export function Header() {
               </Link>
 
               <Button asChild className="mt-4 bg-gray-900 hover:bg-gray-800">
-                <Link href="/contact" onClick={() => setIsOpen(false)}>Gratis offerte</Link>
+                <Link href="/gratis-offerte" onClick={() => setIsOpen(false)}>Gratis offerte</Link>
               </Button>
             </nav>
           </SheetContent>
