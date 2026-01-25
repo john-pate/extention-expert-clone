@@ -1,128 +1,116 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { ArrowRight, CheckCircle, ChefHat, Users, Sun, Home } from "lucide-react"
+import Image from "next/image"
 import type { Metadata } from "next"
+import { CTABanner } from "@/components/aanbouw/cta-banner"
+import { ChecklistSection } from "@/components/checklist-section"
 
 export const metadata: Metadata = {
-  title: "Keuken Uitbreiding | De Aanbouw Expert",
-  description: "Vergroot uw keuken met een aanbouw of uitbouw. Meer ruimte voor koken en samenzijn. Vraag nu een gratis offerte aan.",
+  title: "Keukenaanbouw | Leefkeuken realiseren | KM Aanbouw",
+  description: "Grotere keuken of leefkeuken? KM Aanbouw bouwt keukenaanbouwen met aandacht voor leidingen, ventilatie en licht. Gratis offerte.",
 }
 
-const benefits = [
-  {
-    icon: ChefHat,
-    title: "Meer Werkruimte",
-    description: "Ruimte voor een groter aanrecht en meer keukenapparatuur.",
-  },
-  {
-    icon: Users,
-    title: "Sociale Keuken",
-    description: "Maak van uw keuken een sociale ontmoetingsplek.",
-  },
-  {
-    icon: Sun,
-    title: "Lichte Ruimte",
-    description: "Grote ramen brengen natuurlijk licht in uw keuken.",
-  },
-  {
-    icon: Home,
-    title: "Open Wonen",
-    description: "Creëer een open keuken verbonden met de woonkamer.",
-  },
-]
+interface ImageItem {
+  src: string
+  alt: string
+  width: number
+  height: number
+  spanX?: number
+  spanY?: number
+  aspect?: string
+}
 
-const possibilities = [
-  "Keukeneiland toevoegen",
-  "Eethoek in de keuken",
-  "Bijkeuken creëren",
-  "Open verbinding met woonkamer",
-  "Extra opbergruimte",
-  "Grote schuifpui naar tuin",
-]
+const listItems1: string[] = [
+  "Plaatsing van afzuiging en ventilatie",
+  "Extra groepen/stopcontacten (inductie, oven, vaatwasser)",
+  "Logische looproute tussen koken–spoelen–opbergen",
+  "Daglicht via pui, daklicht of zijraam",
+];
 
-export default function KeukenPage() {
+
+const images: ImageItem[] = [
+  {
+    src: "/images/project-1.jpg",
+    alt: "Serre project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-2.jpg",
+    alt: "Moderne aanbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-3.jpg",
+    alt: "Veranda project",
+    width: 200,
+    height: 300,
+    spanX: 1,
+    spanY: 2,
+    aspect: "3/4",
+  },
+  {
+    src: "/images/project-4.jpg",
+    alt: "Balkon uitbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-5.jpg",
+    alt: "Dakkapel project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-1.jpg",
+    alt: "Extra project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+];
+
+export default function SerrePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-foreground text-background py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      {/* Hero Section */}
+      <section className="py-16 px-4 md:px-8 lg:px-16">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* Left Content */}
             <div>
-              <h1 className="mb-6 text-4xl font-bold md:text-5xl text-balance">
-                Keuken Uitbreiding
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-8">
+                Keukenaanbouw: van ‘keuken’ naar leefkeuken
               </h1>
-              <p className="mb-8 text-lg text-background/80 leading-relaxed">
-                De keuken is het hart van het huis. Met een keukenuitbreiding creëert u meer ruimte 
-                om te koken, eten en samen te zijn. Een grotere keuken verhoogt het woongenot én de 
-                waarde van uw woning.
-              </p>
-              <ul className="mb-8 space-y-3">
-                {possibilities.slice(0, 4).map((possibility) => (
-                  <li key={possibility} className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 text-primary" />
-                    <span>{possibility}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <Button size="lg" asChild>
-                  <Link href="/contact">
-                    Offerte Aanvragen
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" asChild className="border-background/30 bg-transparent text-background hover:bg-background/10">
-                  <Link href="/aanbouw/kosten">Kosten Berekenen</Link>
-                </Button>
-              </div>
+              <p className="text-muted-foreground">
+Met een keukenaanbouw maak je ruimte voor een kookeiland, extra kasten, een grote eettafel en meer loopruimte. Wij houden rekening met water, afvoer, elektra en ventilatie — zodat alles klopt.     </p>
             </div>
-            <div className="hidden lg:block">
-              <div className="aspect-[4/3] rounded-xl bg-background/10" />
+
+            {/* Right Image */}
+            <div className="relative">
+              <Image
+                src="/images/aanbouw-prefab.jpg"
+                alt="3D render van prefab aanbouw met kraan"
+                width={700}
+                height={500}
+                className="w-full h-auto"
+              />
             </div>
           </div>
         </div>
       </section>
-
-      {/* Benefits */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Voordelen van een grotere keuken</h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((benefit) => (
-              <Card key={benefit.title}>
-                <CardContent className="pt-6">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                    <benefit.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="mb-2 font-semibold">{benefit.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-primary py-20 text-primary-foreground">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-balance">
-            Klaar voor een grotere keuken?
-          </h2>
-          <p className="mb-8 text-primary-foreground/80">
-            Vraag vandaag nog een vrijblijvende offerte aan.
-          </p>
-          <Button size="lg" variant="secondary" asChild>
-            <Link href="/contact">
-              Gratis Offerte Aanvragen
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-      </section>
+      <ChecklistSection title="Slimme aandachtspunten"
+        items={listItems1}
+        images={images} />
+      <CTABanner title="Wil je weten wat er technisch mogelijk is? Vraag gratis advies + offerte aan." />
     </>
   )
 }

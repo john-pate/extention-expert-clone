@@ -1,15 +1,88 @@
-import Link from "next/link"
 import Image from "next/image"
-import { Star } from "lucide-react"
 import type { Metadata } from "next"
-import { ExpertsSection } from "@/components/home/step-section"
-import { FeaturesBanner } from "@/components/features-banner"
-import { FAQSection } from "@/components/home/faq-section"
+import { ChecklistSection } from "@/components/checklist-section"
+import { CTABanner } from "@/components/cta-banner"
 
 export const metadata: Metadata = {
-  title: "Prefab Uitbouw | De Aanbouw Expert",
-  description: "Extra woonruimte? Uw uitbouw op maat. Vraag nu een gratis offerte aan bij De Aanbouw Expert.",
+  title: " Prefab uitbouw | Meer leefruimte met KM Aanbouw",
+  description: "Prefab uitbouw aan de achterzijde: grotere woonkamer of leefkeuken. KM Aanbouw levert snelle plaatsing en nette afwerking. Gratis offerte.",
 }
+
+
+interface ImageItem {
+  src: string
+  alt: string
+  width: number
+  height: number
+  spanX?: number
+  spanY?: number
+  aspect?: string
+}
+const listItems: string[] = [
+  "3 meter uitbouw voor leefkeuken",
+  "Schuifpui of harmonicapui voor veel licht",
+  "Daklicht/koepel voor extra daglicht",
+  "Vloerverwarming en strakke wandafwerking",
+];
+const listItems1: string[] = [
+  "Doorlopende isolatieschil (koudebruggen voorkomen)",
+  "Nette aansluiting op bestaande vloer en gevel",
+  "Correcte afwatering en dakopbouw",
+  "Installaties veilig en logisch aangelegd",
+];
+
+
+const images: ImageItem[] = [
+  {
+    src: "/images/project-1.jpg",
+    alt: "Serre project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-2.jpg",
+    alt: "Moderne aanbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-3.jpg",
+    alt: "Veranda project",
+    width: 200,
+    height: 300,
+    spanX: 1,
+    spanY: 2,
+    aspect: "3/4",
+  },
+  {
+    src: "/images/project-4.jpg",
+    alt: "Balkon uitbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-5.jpg",
+    alt: "Dakkapel project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-1.jpg",
+    alt: "Extra project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+];
 
 export default function UitbouwPage() {
   return (
@@ -21,47 +94,9 @@ export default function UitbouwPage() {
             {/* Left Content */}
             <div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-8">
-                Extra woonruimte? uw uitbouw op Maat
+                Prefab uitbouw: een grotere woonkamer of leefkeuken, zonder verhuizen
               </h1>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-4 mb-8">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center bg-[#f26522] hover:bg-[#e55511] text-white font-semibold px-8 py-4 rounded-full transition-colors"
-                >
-                  Gratis offerte aanvragen
-                </Link>
-                <Link
-                  href="#voordelen"
-                  className="inline-flex items-center justify-center border-2 border-[#f26522] text-[#f26522] hover:bg-[#f26522] hover:text-white font-semibold px-8 py-4 rounded-full transition-colors"
-                >
-                  Bekijk de voordelen
-                </Link>
-              </div>
-
-              {/* Google Reviews */}
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-foreground">UITSTEKEND</span>
-                <div className="flex items-center">
-                  {[1, 2, 3, 4].map((i) => (
-                    <Star
-                      key={i}
-                      className="h-5 w-5 fill-[#fbbf24] text-[#fbbf24]"
-                    />
-                  ))}
-                  <Star className="h-5 w-5 fill-[#fbbf24]/50 text-[#fbbf24]" />
-                </div>
-                <span className="text-muted-foreground">47 recensies</span>
-                <span className="font-semibold">
-                  <span className="text-[#4285F4]">G</span>
-                  <span className="text-[#EA4335]">o</span>
-                  <span className="text-[#FBBC05]">o</span>
-                  <span className="text-[#4285F4]">g</span>
-                  <span className="text-[#34A853]">l</span>
-                  <span className="text-[#EA4335]">e</span>
-                </span>
-              </div>
+              <p>Een uitbouw is meestal een vergroting aan de achterzijde van de woning. Met prefab kunnen we vaak sneller schakelen, terwijl je wel een hoogwaardige, goed geïsoleerde uitbreiding krijgt.</p>
             </div>
 
             {/* Right Image */}
@@ -79,54 +114,15 @@ export default function UitbouwPage() {
         </div>
       </section>
 
-      <FeaturesBanner />
+      <ChecklistSection title="Populaire keuzes"
+        items={listItems}
+        images={images} />
 
-      {/* Voordelen Section */}
-      <section id="voordelen" className="py-16 px-4 md:px-8 lg:px-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            {/* Left Content */}
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Voordelen van een uitbouw
-              </h2>
+      <ChecklistSection title="Waar we op letten"
+        items={listItems1}
+        images={images} />
 
-              <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
-                <p>
-                  Met een uitbouw vergroot u een bestaande ruimte in uw woning. Denk aan een grotere
-                  woonkamer, keuken of slaapkamer. Een prefab uitbouw is snel geplaatst en zorgt voor
-                  minimale overlast tijdens de bouwperiode.
-                </p>
-                <p>
-                  Een uitbouw is vaak vergunningsvrij tot 4 meter diepte. Dit betekent dat u snel aan
-                  de slag kunt zonder lange procedures. De waarde van uw woning stijgt direct en u
-                  geniet meteen van extra woonruimte en lichtinval.
-                </p>
-              </div>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-[#f26522] hover:bg-[#e55511] text-white font-semibold px-8 py-4 rounded-full transition-colors"
-              >
-                Gratis offerte aanvragen
-              </Link>
-            </div>
-
-            {/* Right Image */}
-            <div className="relative">
-              <Image
-                src="/images/prefab-delivery.jpg"
-                alt="Prefab uitbouw module op vrachtwagen"
-                width={600}
-                height={400}
-                className="w-full h-auto rounded-2xl shadow-lg"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-      <ExpertsSection />
-      <FAQSection />
+      <CTABanner title="Laat ons meedenken over indeling en licht: vraag gratis offerte aan." />
     </>
   )
 }

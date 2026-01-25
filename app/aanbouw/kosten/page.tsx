@@ -1,15 +1,97 @@
-"use client"
 import Link from "next/link"
 import Image from "next/image"
-import { Star } from "lucide-react"
+import { ChecklistSection } from "@/components/checklist-section"
 import type { Metadata } from "next"
-import { FAQSection } from "@/components/home/faq-section"
-import { ExpertsSection } from "@/components/home/step-section"
-import { FeaturesBanner } from "@/components/features-banner"
+import { CTABanner } from "@/components/cta-banner"
+
+export const metadata: Metadata = {
+  title: " Aanbouw kosten | Prijs per m² & factoren | KM Aanbouw",
+  description: "Wat kost een aanbouw? Ontdek prijsfactoren, keuzes in afwerking (casco tot turnkey) en bespaartips. Vraag een gratis offerte aan.",
+}
+
+interface ImageItem {
+  src: string
+  alt: string
+  width: number
+  height: number
+  spanX?: number
+  spanY?: number
+  aspect?: string
+}
+const listItems: string[] = [
+  "Afmetingen (m²) en gewenste indeling",
+  "Fundering (grondsoort, bereikbaarheid, benodigde diepte)",
+  "Constructie (dragende doorbraak, staal, lateien)",
+  "Kozijnen en glas (HR++/triple, schuifpui, daklicht)",
+  "Dak (plat dak/kap, isolatie, afwatering)",
+  "Installaties (elektra, verwarming, ventilatie, water)",
+  "Afwerking: casco / wind- en waterdicht / volledig afgewerkt",
+  "Vergunning/constructieberekening (indien nodig)",
+];
+const listItems1: string[] = [
+  "Kies casco + eigen afwerking waar je handig bent",
+  "Standaard maatvoering waar mogelijk",
+  "Maak keuzes in kozijnen en pui (grootte/variant)",
+  "Denk vooraf goed na over stopcontacten en lichtpunten (wijzigingen kosten geld)",
+];
+
+
+const images: ImageItem[] = [
+  {
+    src: "/images/project-1.jpg",
+    alt: "Serre project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-2.jpg",
+    alt: "Moderne aanbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-3.jpg",
+    alt: "Veranda project",
+    width: 200,
+    height: 300,
+    spanX: 1,
+    spanY: 2,
+    aspect: "3/4",
+  },
+  {
+    src: "/images/project-4.jpg",
+    alt: "Balkon uitbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-5.jpg",
+    alt: "Dakkapel project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-1.jpg",
+    alt: "Extra project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+];
+
 
 export default function KostenPage() {
   return (
-     <>
+    <>
       {/* Hero Section */}
       <section className="py-12 md:py-20 px-4 md:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
@@ -17,44 +99,12 @@ export default function KostenPage() {
             {/* Left Content */}
             <div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-8">
-                Alle Aanbouw kosten op 1 Plek!
+                Aanbouw kosten: wat bepaalt de prijs (en hoe houd je grip op je budget)?
               </h1>
 
-              <div className="flex flex-wrap gap-4 mb-8">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center bg-[#f26522] hover:bg-[#e55511] text-white font-semibold px-8 py-4 rounded-full transition-colors"
-                >
-                  Gratis offerte aanvragen
-                </Link>
-                <Link
-                  href="#voordelen"
-                  className="inline-flex items-center justify-center border-2 border-[#f26522] text-[#f26522] hover:bg-[#f26522] hover:text-white font-semibold px-8 py-4 rounded-full transition-colors"
-                >
-                  Bekijk de voordelen
-                </Link>
-              </div>
+              <p>De kosten van een aanbouw hangen sterk af van afmeting, constructie, fundering, afwerking en installaties. Daarom werkt KM Aanbouw met duidelijke fases en opties, zodat je keuzes kunt maken die bij je budget passen.
+              </p>
 
-              {/* Google Reviews Badge */}
-              <div className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-md border border-gray-100">
-                <span className="font-semibold text-gray-800">GOED</span>
-                <div className="flex items-center">
-                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                  <Star className="h-5 w-5 fill-yellow-400/50 text-yellow-400" />
-                </div>
-                <span className="text-gray-600">26 recensies</span>
-                <span className="font-semibold">
-                  <span className="text-[#4285F4]">G</span>
-                  <span className="text-[#EA4335]">o</span>
-                  <span className="text-[#FBBC05]">o</span>
-                  <span className="text-[#4285F4]">g</span>
-                  <span className="text-[#34A853]">l</span>
-                  <span className="text-[#EA4335]">e</span>
-                </span>
-              </div>
             </div>
 
             {/* Right Image */}
@@ -71,59 +121,39 @@ export default function KostenPage() {
           </div>
         </div>
       </section>
+      <ChecklistSection title="Belangrijkste prijsfactoren"
+        items={listItems}
+        images={images} />
+      <ChecklistSection title="Slim besparen (zonder kwaliteitsverlies)"
+        items={listItems1}
+        images={images} />
+      <section className="relative w-full">
+        <div className="relative mx-4 lg:mx-8 rounded-2xl overflow-hidden">
+          {/* Background Image */}
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80')`,
+            }}
+          >
+            {/* Dark overlay */}
+            <div className="absolute inset-0 bg-black/50" />
+          </div>
 
-      <FeaturesBanner />
-
-      {/* Voordelen van Traditionele aanbouw Section */}
-      <section id="voordelen" className="py-16 px-4 md:px-8 lg:px-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            {/* Left Content */}
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Voordelen van Traditionele aanbouw
+          {/* Content */}
+          <div className="relative z-10 px-8 py-16 md:px-16 md:py-24 lg:py-32">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 leading-tight">
+                Transparante offerte
               </h2>
-
-              <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
-                <p>
-                  Een traditionele aanbouw biedt onbeperkte mogelijkheden qua ontwerp en materialen.
-                  In tegenstelling tot prefab, wordt een traditionele aanbouw volledig op maat gemaakt
-                  voor uw specifieke woning en wensen. Dit betekent dat u kunt kiezen uit alle
-                  beschikbare materialen zoals hout, steen, glas en combinaties hiervan.
-                </p>
-                <p>
-                  Bij traditioneel bouwen werken onze ervaren vakmensen ter plaatse aan uw aanbouw.
-                  Dit maakt het mogelijk om tijdens de bouw nog aanpassingen te doen en zorgt voor
-                  een perfecte aansluiting op uw bestaande woning. De Aanbouw Expert begeleidt u
-                  door het hele proces, van ontwerp tot oplevering.
-                </p>
-              </div>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-[#f26522] hover:bg-[#e55511] text-white font-semibold px-8 py-4 rounded-full transition-colors"
-              >
-                Gratis offerte aanvragen
-              </Link>
-            </div>
-
-            {/* Right Image */}
-            <div className="relative">
-              <Image
-                src="/images/prefab-delivery.jpg"
-                alt="Traditionele aanbouw in aanbouw"
-                width={600}
-                height={400}
-                className="w-full h-auto rounded-2xl shadow-lg"
-              />
+              <p className="text-white">
+                Wij splitsen de offerte logisch op (ruwbouw, constructie, installaties, afwerking) zodat je precies ziet waar je voor betaalt.              </p>
             </div>
           </div>
         </div>
       </section>
-
-      <ExpertsSection />
-      <FAQSection />
-
+      <CTABanner title="Gratis offerte aanvragen (met afmetingen + foto’s kunnen we sneller en scherper rekenen).
+" />
     </>
   )
 }

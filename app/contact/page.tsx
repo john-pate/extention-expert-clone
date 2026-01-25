@@ -9,6 +9,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CheckCircle, Clock, Mail, MapPin, Phone } from "lucide-react"
+import type { Metadata } from "next"
+import { CTABanner } from "@/components/cta-banner"
+
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -39,96 +42,16 @@ export default function ContactPage() {
           <div className="grid gap-12 lg:grid-cols-2">
             {/* Contact Info */}
             <div>
-              <h2 className="mb-6 text-2xl font-bold">Contactgegevens</h2>
-              
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg">Showroom, kantoor & fabriek</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex items-start gap-3">
-                      <MapPin className="h-5 w-5 shrink-0 text-primary mt-0.5" />
-                      <div>
-                        <p>Hankweg 54</p>
-                        <p>2641WV Pijnacker</p>
-                        <p>Nederland</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg">Alleen op afspraak</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex items-start gap-3">
-                      <MapPin className="h-5 w-5 shrink-0 text-primary mt-0.5" />
-                      <div>
-                        <p>Laan van Meerdervoort 780</p>
-                        <p>2564 AP Den Haag</p>
-                        <p>Nederland</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-5 w-5 text-primary" />
-                    <div>
-                      <p className="font-medium">Telefoon</p>
-                      <a href="tel:070-7370335" className="text-muted-foreground hover:text-primary">
-                        070 - 737 03 35
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-5 w-5 text-primary" />
-                    <div>
-                      <p className="font-medium">Mobiel</p>
-                      <a href="tel:06-38646420" className="text-muted-foreground hover:text-primary">
-                        06 - 38 64 64 20
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-5 w-5 text-primary" />
-                    <div>
-                      <p className="font-medium">E-mail</p>
-                      <a href="mailto:info@deaanbouwexpert.nl" className="text-muted-foreground hover:text-primary">
-                        info@deaanbouwexpert.nl
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="rounded-lg bg-muted p-4">
-                  <p className="text-sm text-muted-foreground">
-                    <strong className="text-foreground">Let op:</strong> Bezoeken aan ons kantoor en de showroom zijn 
-                    mogelijk op afspraak.
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t">
-                  <p className="text-sm text-muted-foreground">
-                    <strong>Bank:</strong> ING Den Haag<br />
-                    <strong>Rekening:</strong> NL23INGB0005034585<br />
-                    <strong>KvK:</strong> 96894571<br />
-                    <strong>BTW Nr.:</strong> NL867820846B01
-                  </p>
-                </div>
-              </div>
+              <h2 className="mb-6 text-2xl font-bold">Contact met KM Aanbouw</h2>
+              <p>Heb je een vraag, wil je sparren over een idee of direct een offerte aanvragen? Neem contact op via het formulier of bel/mail ons.</p>
             </div>
 
             {/* Contact Form */}
             <div>
               <Card>
                 <CardHeader>
-                  <CardTitle>Stuur ons een bericht</CardTitle>
+                  <CardTitle>Contactgegevens (invulbaar)</CardTitle>
                   <CardDescription>
-                    Vul het formulier in en wij nemen zo snel mogelijk contact met u op
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -145,7 +68,7 @@ export default function ContactPage() {
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="name">Naam</Label>
+                        <Label htmlFor="name">Telefoon</Label>
                         <Input
                           id="name"
                           name="name"
@@ -156,7 +79,7 @@ export default function ContactPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="email">E-mailadres</Label>
+                        <Label htmlFor="email">E-mail</Label>
                         <Input
                           id="email"
                           name="email"
@@ -168,7 +91,7 @@ export default function ContactPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="phone">Telefoonnummer</Label>
+                        <Label htmlFor="phone">Werkgebied</Label>
                         <Input
                           id="phone"
                           name="phone"
@@ -179,25 +102,13 @@ export default function ContactPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="city">Woonplaats</Label>
+                        <Label htmlFor="city">Bezoek op afspraak</Label>
                         <Input
                           id="city"
                           name="city"
                           value={formData.city}
                           onChange={handleChange}
                           placeholder="Uw woonplaats"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="message">Bericht</Label>
-                        <Textarea
-                          id="message"
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          placeholder="Vertel ons over uw project..."
-                          rows={5}
-                          required
                         />
                       </div>
                       <Button type="submit" className="w-full" size="lg">
@@ -215,7 +126,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
+      <CTABanner title="Gratis offerte aanvragen." />
       {/* Google Map */}
       <section className="pb-20">
         <div className="container mx-auto px-4">

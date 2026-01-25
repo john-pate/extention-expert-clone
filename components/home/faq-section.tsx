@@ -17,7 +17,7 @@ const faqItems = [
   },
   {
     id: "kosten",
-    title: "CTA onderaan: Wil je weten wat in jouw woning het slimst is?",
+    title: "Wil je weten wat in jouw woning het slimst is?",
     content: `Vraag een gratis offerte aan.`,
   },
 ]
@@ -36,7 +36,7 @@ export function FAQSection() {
           {/* Left Column */}
           <div>
             <p className="text-[#f26522] font-medium text-2xl mb-2">
-              FAQ (voor SEO/AI-snippets)
+              Meest gestelde vragen
             </p>
           </div>
           <div className="space-y-0 px-10 mt-10">

@@ -36,11 +36,11 @@ const werkgebiedenItems = [
 ]
 
 const opbouwItems = [
-  { title: "Prefab opbouw", href: "/opbouw/prefab" },
+  { title: "Prefab opbouw", href: "/opbouw" },
 ]
 
 const dakkapelItems = [
-  { title: "Dakkapel laten plaatsen", href: "/opbouw/dakkapel-plaatsen" },
+  { title: "Dakkapel laten plaatsen", href: "/dakkapel" },
 ]
 
 const overOnsItems = [
@@ -113,7 +113,7 @@ export function Header() {
   }, [])
 
   return (
-    <header 
+    <header
       ref={headerRef}
       className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-gray-100 shadow-sm"
     >
@@ -128,12 +128,12 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-1">
           {/* Home */}
-          <Link 
-            href="/" 
+          <Link
+            href="/"
             className={cn(
               "px-4 py-2 text-sm font-medium transition-colors relative",
-              isActive("/") && pathname === "/" 
-                ? "text-[#f26522]" 
+              isActive("/") && pathname === "/"
+                ? "text-[#f26522]"
                 : "text-gray-700 hover:text-[#f26522]"
             )}
           >
@@ -144,22 +144,24 @@ export function Header() {
           </Link>
 
           {/* Aanbouw Dropdown */}
-          <div 
+          <div
             className="relative"
             onMouseEnter={() => handleMouseEnter("aanbouw")}
             onMouseLeave={handleMouseLeave}
           >
-            <button 
-              className={cn(
-                "flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors",
-                isActive("/aanbouw") || activeSubmenu === "aanbouw"
-                  ? "text-[#f26522]" 
-                  : "text-gray-700 hover:text-[#f26522]"
-              )}
-            >
-              Aanbouw
-              <ChevronDown className="h-4 w-4" />
-            </button>
+            <Link href="/aanbouw" passHref>
+              <span
+                className={cn(
+                  "flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors",
+                  isActive("/aanbouw") || activeSubmenu === "aanbouw"
+                    ? "text-[#f26522]"
+                    : "text-gray-700 hover:text-[#f26522]"
+                )}
+              >
+                Aanbouw
+                <ChevronDown className="h-4 w-4" />
+              </span>
+            </Link>
             {isActive("/aanbouw") && (
               <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#f26522]" />
             )}
@@ -179,47 +181,51 @@ export function Header() {
                         {item.title}
                       </Link>
                     ))}
-                    
+
                     {/* Opties with nested submenu */}
-                    <div 
+                    <div
                       className="relative"
                       onMouseEnter={() => handleNestedMouseEnter("opties")}
                     >
-                      <button 
-                        className={cn(
-                          "flex items-center justify-between w-full px-4 py-2.5 text-sm transition-colors",
-                          activeNestedSubmenu === "opties" 
-                            ? "bg-[#0077be] text-white" 
-                            : "text-gray-700 hover:bg-gray-50"
-                        )}
-                      >
-                        Opties
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
+                      <Link href="/opties" passHref>
+                        <span
+                          className={cn(
+                            "flex items-center justify-between w-full px-4 py-2.5 text-sm transition-colors",
+                            activeNestedSubmenu === "opties"
+                              ? "bg-[#0077be] text-white"
+                              : "text-gray-700 hover:bg-gray-50"
+                          )}
+                        >
+                          Opties
+                          <ChevronDown className="h-4 w-4" />
+                        </span>
+                      </Link>
                     </div>
 
                     {/* Werkgebieden with nested submenu */}
-                    <div 
+                    <div
                       className="relative"
                       onMouseEnter={() => handleNestedMouseEnter("werkgebieden")}
                     >
-                      <button 
-                        className={cn(
+                      <Link href="/werkgebieden" passHref>
+                        <span
+                          className={cn(
                           "flex items-center justify-between w-full px-4 py-2.5 text-sm transition-colors",
-                          activeNestedSubmenu === "werkgebieden" 
-                            ? "bg-[#0077be] text-white" 
+                          activeNestedSubmenu === "werkgebieden"
+                            ? "bg-[#0077be] text-white"
                             : "text-gray-700 hover:bg-gray-50"
                         )}
-                      >
-                        Werkgebieden
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
+                        >
+                          Werkgebieden
+                          <ChevronDown className="h-4 w-4" />
+                        </span>
+                      </Link>
                     </div>
                   </div>
 
                   {/* Nested submenu - Opties */}
                   {activeNestedSubmenu === "opties" && (
-                    <div 
+                    <div
                       className="w-48 bg-white border-l border-gray-100 py-2"
                       onMouseEnter={() => handleNestedMouseEnter("opties")}
                     >
@@ -240,7 +246,7 @@ export function Header() {
 
                   {/* Nested submenu - Werkgebieden */}
                   {activeNestedSubmenu === "werkgebieden" && (
-                    <div 
+                    <div
                       className="w-48 bg-white border-l border-gray-100 py-2"
                       onMouseEnter={() => handleNestedMouseEnter("werkgebieden")}
                     >
@@ -261,16 +267,16 @@ export function Header() {
           </div>
 
           {/* Opbouw Dropdown */}
-          <div 
+          <div
             className="relative"
             onMouseEnter={() => handleMouseEnter("opbouw")}
             onMouseLeave={handleMouseLeave}
           >
-            <button 
+            <button
               className={cn(
                 "flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors",
                 isActive("/opbouw") || activeSubmenu === "opbouw"
-                  ? "text-[#f26522]" 
+                  ? "text-[#f26522]"
                   : "text-gray-700 hover:text-[#f26522]"
               )}
             >
@@ -296,16 +302,16 @@ export function Header() {
           </div>
 
           {/* Dakkapel Dropdown */}
-          <div 
+          <div
             className="relative"
             onMouseEnter={() => handleMouseEnter("dakkapel")}
             onMouseLeave={handleMouseLeave}
           >
-            <button 
+            <button
               className={cn(
                 "flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors",
                 isActive("/opbouw/dakkapel") || activeSubmenu === "dakkapel"
-                  ? "text-[#f26522]" 
+                  ? "text-[#f26522]"
                   : "text-gray-700 hover:text-[#f26522]"
               )}
             >
@@ -331,12 +337,12 @@ export function Header() {
           </div>
 
           {/* Projecten */}
-          <Link 
-            href="/projecten" 
+          <Link
+            href="/projecten"
             className={cn(
               "px-4 py-2 text-sm font-medium transition-colors relative",
-              isActive("/projecten") 
-                ? "text-[#f26522]" 
+              isActive("/projecten")
+                ? "text-[#f26522]"
                 : "text-gray-700 hover:text-[#f26522]"
             )}
           >
@@ -347,47 +353,27 @@ export function Header() {
           </Link>
 
           {/* Over ons Dropdown */}
-          <div 
-            className="relative"
-            onMouseEnter={() => handleMouseEnter("over-ons")}
-            onMouseLeave={handleMouseLeave}
-          >
-            <button 
-              className={cn(
-                "flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors",
-                isActive("/over-ons") || activeSubmenu === "over-ons"
-                  ? "text-[#f26522]" 
-                  : "text-gray-700 hover:text-[#f26522]"
-              )}
-            >
-              Over ons
-              <ChevronDown className="h-4 w-4" />
-            </button>
-
-            {activeSubmenu === "over-ons" && (
-              <div className="absolute top-full left-0 pt-2">
-                <div className="w-56 bg-white rounded-lg shadow-xl border border-gray-100 py-2">
-                  {overOnsItems.map((item) => (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900"
-                    >
-                      {item.title}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Contact */}
-          <Link 
-            href="/contact" 
+          <Link
+            href="/over-ons"
             className={cn(
               "px-4 py-2 text-sm font-medium transition-colors relative",
-              isActive("/contact") 
-                ? "text-[#f26522]" 
+              isActive("/over-ons")
+                ? "text-[#f26522]"
+                : "text-gray-700 hover:text-[#f26522]"
+            )}
+          >
+            Over ons
+            {isActive("/over-ons") && (
+              <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#f26522]" />
+            )}
+          </Link>
+          {/* Contact */}
+          <Link
+            href="/contact"
+            className={cn(
+              "px-4 py-2 text-sm font-medium transition-colors relative",
+              isActive("/contact")
+                ? "text-[#f26522]"
                 : "text-gray-700 hover:text-[#f26522]"
             )}
           >
@@ -398,8 +384,8 @@ export function Header() {
           </Link>
 
           {/* CTA Button */}
-          <Button 
-            asChild 
+          <Button
+            asChild
             className="ml-4 bg-gray-900 hover:bg-gray-800 text-white rounded-md px-6"
           >
             <Link href="/gratis-offerte">Gratis offerte</Link>
@@ -416,17 +402,17 @@ export function Header() {
           </SheetTrigger>
           <SheetContent side="right" className="w-[300px] sm:w-[400px] overflow-y-auto">
             <nav className="flex flex-col gap-2 mt-8">
-              <Link 
-                href="/" 
-                className="text-lg font-medium py-2" 
+              <Link
+                href="/"
+                className="text-lg font-medium py-2"
                 onClick={() => setIsOpen(false)}
               >
                 Home
               </Link>
-              
+
               {/* Mobile Aanbouw */}
               <div>
-                <button 
+                <button
                   onClick={() => toggleMobileSubmenu('aanbouw')}
                   className="flex w-full items-center justify-between text-lg font-medium py-2"
                 >
@@ -436,19 +422,19 @@ export function Header() {
                 {mobileSubmenu === 'aanbouw' && (
                   <div className="ml-4 flex flex-col gap-1 border-l-2 border-gray-200 pl-4">
                     {aanbouwItems.map((item) => (
-                      <Link 
-                        key={item.title} 
-                        href={item.href} 
+                      <Link
+                        key={item.title}
+                        href={item.href}
                         className="py-2 text-gray-600 hover:text-gray-900"
                         onClick={() => setIsOpen(false)}
                       >
                         {item.title}
                       </Link>
                     ))}
-                    
+
                     {/* Nested Opties */}
                     <div>
-                      <button 
+                      <button
                         onClick={() => toggleMobileNestedSubmenu('opties')}
                         className="flex w-full items-center justify-between py-2 text-gray-600"
                       >
@@ -458,9 +444,9 @@ export function Header() {
                       {mobileNestedSubmenu === 'opties' && (
                         <div className="ml-4 flex flex-col gap-1 border-l-2 border-gray-200 pl-4">
                           {optiesItems.map((item) => (
-                            <Link 
-                              key={item.title} 
-                              href={item.href} 
+                            <Link
+                              key={item.title}
+                              href={item.href}
                               className="py-1.5 text-sm text-gray-500 hover:text-gray-900"
                               onClick={() => setIsOpen(false)}
                             >
@@ -473,7 +459,7 @@ export function Header() {
 
                     {/* Nested Werkgebieden */}
                     <div>
-                      <button 
+                      <button
                         onClick={() => toggleMobileNestedSubmenu('werkgebieden')}
                         className="flex w-full items-center justify-between py-2 text-gray-600"
                       >
@@ -483,9 +469,9 @@ export function Header() {
                       {mobileNestedSubmenu === 'werkgebieden' && (
                         <div className="ml-4 flex flex-col gap-1 border-l-2 border-gray-200 pl-4">
                           {werkgebiedenItems.map((item) => (
-                            <Link 
-                              key={item.title} 
-                              href={item.href} 
+                            <Link
+                              key={item.title}
+                              href={item.href}
                               className="py-1.5 text-sm text-gray-500 hover:text-gray-900"
                               onClick={() => setIsOpen(false)}
                             >
@@ -501,7 +487,7 @@ export function Header() {
 
               {/* Mobile Opbouw */}
               <div>
-                <button 
+                <button
                   onClick={() => toggleMobileSubmenu('opbouw')}
                   className="flex w-full items-center justify-between text-lg font-medium py-2"
                 >
@@ -511,9 +497,9 @@ export function Header() {
                 {mobileSubmenu === 'opbouw' && (
                   <div className="ml-4 flex flex-col gap-1 border-l-2 border-gray-200 pl-4">
                     {opbouwItems.map((item) => (
-                      <Link 
-                        key={item.title} 
-                        href={item.href} 
+                      <Link
+                        key={item.title}
+                        href={item.href}
                         className="py-2 text-gray-600 hover:text-gray-900"
                         onClick={() => setIsOpen(false)}
                       >
@@ -526,7 +512,7 @@ export function Header() {
 
               {/* Mobile Dakkapel */}
               <div>
-                <button 
+                <button
                   onClick={() => toggleMobileSubmenu('dakkapel')}
                   className="flex w-full items-center justify-between text-lg font-medium py-2"
                 >
@@ -536,9 +522,9 @@ export function Header() {
                 {mobileSubmenu === 'dakkapel' && (
                   <div className="ml-4 flex flex-col gap-1 border-l-2 border-gray-200 pl-4">
                     {dakkapelItems.map((item) => (
-                      <Link 
-                        key={item.title} 
-                        href={item.href} 
+                      <Link
+                        key={item.title}
+                        href={item.href}
                         className="py-2 text-gray-600 hover:text-gray-900"
                         onClick={() => setIsOpen(false)}
                       >
@@ -549,9 +535,9 @@ export function Header() {
                 )}
               </div>
 
-              <Link 
-                href="/projecten" 
-                className="text-lg font-medium py-2" 
+              <Link
+                href="/projecten"
+                className="text-lg font-medium py-2"
                 onClick={() => setIsOpen(false)}
               >
                 Projecten
@@ -559,7 +545,7 @@ export function Header() {
 
               {/* Mobile Over ons */}
               <div>
-                <button 
+                <button
                   onClick={() => toggleMobileSubmenu('over-ons')}
                   className="flex w-full items-center justify-between text-lg font-medium py-2"
                 >
@@ -569,9 +555,9 @@ export function Header() {
                 {mobileSubmenu === 'over-ons' && (
                   <div className="ml-4 flex flex-col gap-1 border-l-2 border-gray-200 pl-4">
                     {overOnsItems.map((item) => (
-                      <Link 
-                        key={item.title} 
-                        href={item.href} 
+                      <Link
+                        key={item.title}
+                        href={item.href}
                         className="py-2 text-gray-600 hover:text-gray-900"
                         onClick={() => setIsOpen(false)}
                       >
@@ -582,9 +568,9 @@ export function Header() {
                 )}
               </div>
 
-              <Link 
-                href="/contact" 
-                className="text-lg font-medium py-2" 
+              <Link
+                href="/contact"
+                className="text-lg font-medium py-2"
                 onClick={() => setIsOpen(false)}
               >
                 Contact

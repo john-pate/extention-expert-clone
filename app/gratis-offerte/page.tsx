@@ -1,135 +1,124 @@
 import Image from "next/image"
-import Link from "next/link"
-import { Check } from "lucide-react"
 import type { Metadata } from "next"
+import { CTABanner } from "@/components/aanbouw/cta-banner"
+import { ChecklistSection } from "@/components/checklist-section"
+import { InfoSection } from "@/components/info-section"
 
 export const metadata: Metadata = {
-  title: "Gratis Offerte Aanvragen | De Aanbouw Expert",
-  description: "Vraag een gratis offerte aan voor uw aanbouw, uitbouw of dakkapel. Kies tussen prefab of maatwerk oplossingen.",
+  title: "Gratis offerte | KM Aanbouw (Aanbouw, Opbouw, Dakkapel)",
+  description: "Vraag een gratis offerte aan bij KM Aanbouw. Snel inzicht in kosten, planning en mogelijkheden. Werkgebied: heel Nederland.",
 }
 
-const prefabFeatures = [
-  "Online configurator",
-  "Snel geplaatst",
-  "Voordeliger",
-  "Direct prijs inzicht",
-]
+interface ImageItem {
+  src: string
+  alt: string
+  width: number
+  height: number
+  spanX?: number
+  spanY?: number
+  aspect?: string
+}
 
-export default function GratisOffertePage() {
+const listItems1: string[] = [
+  "Gewenste afmetingen (ongeveer is prima)",
+  "Foto’s van de huidige situatie (voor/achter/zij)",
+  "Jouw wens: aanbouw/uitbouw/opbouw/dakkapel + afwerkingsniveau",
+  "Postcode (voor planning en bereikbaarheid)",
+];
+
+
+const images: ImageItem[] = [
+  {
+    src: "/images/project-1.jpg",
+    alt: "Serre project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-2.jpg",
+    alt: "Moderne aanbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-3.jpg",
+    alt: "Veranda project",
+    width: 200,
+    height: 300,
+    spanX: 1,
+    spanY: 2,
+    aspect: "3/4",
+  },
+  {
+    src: "/images/project-4.jpg",
+    alt: "Balkon uitbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-5.jpg",
+    alt: "Dakkapel project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-1.jpg",
+    alt: "Extra project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+];
+const contentItems = [
+  {
+    title: "Belangrijk: constructie & vergunning",
+    description:
+      "We starten altijd met een haalbaarheidscheck: draagkracht, constructie, bereikbaarheid en regels van jouw gemeente.",
+  },
+];
+export default function SerrePage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Logo */}
-      <div className="py-8 flex justify-center">
-        <Link href="/" className="flex items-center gap-1">
-          <div className="flex flex-col items-start">
-            <span className="text-xs font-bold text-[#0077be] leading-none">DE</span>
-            <span className="text-xl font-bold text-[#0077be] leading-tight tracking-tight">AANBOUW</span>
-            <span className="text-xl font-bold text-[#0077be] leading-tight tracking-tight">EXPERT</span>
-          </div>
-          <svg viewBox="0 0 50 50" className="h-12 w-12 ml-1" fill="#0077be">
-            <path d="M10 45 L10 25 L25 10 L40 25 L40 45 L28 45 L28 32 L22 32 L22 45 Z" />
-            <rect x="30" y="30" width="6" height="10" />
-          </svg>
-        </Link>
-      </div>
-
-      {/* Main Content */}
-      <main className="px-4 md:px-8 lg:px-16 pb-16">
-        <div className="max-w-6xl mx-auto">
-          {/* Heading */}
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-foreground mb-12">
-            Maak een keuze: Prefab of Maatwerk?
-          </h1>
-
-          {/* Cards Grid */}
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Prefab: Aanbouw Card */}
-            <div className="border border-gray-200 rounded-2xl p-8 relative">
-              {/* Vertical dashed line on right side for desktop */}
-              <div className="hidden md:block absolute right-0 top-8 bottom-8 border-r border-dashed border-gray-300" />
-              
-              <h2 className="text-2xl font-bold text-foreground mb-4">
-                Prefab: Aanbouw
-              </h2>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Met prefab kies je voor snelheid en gemak. Dankzij onze handige configurator 
-                stel je zelf jouw aanbouw samen en zie je direct de mogelijkheden en prijs. 
-                Als je snel wilt uitbreiden tegen een scherpe prijs.
+    <>
+      {/* Hero Section */}
+      <section className="py-16 px-4 md:px-8 lg:px-16">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* Left Content */}
+            <div>
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-8">
+                Gratis offerte aanvragen (snel en vrijblijvend)
+              </h1>
+              <p className="text-muted-foreground">
+                Voor een scherpe en realistische offerte ontvangen we graag:
               </p>
-
-              {/* Features List */}
-              <ul className="space-y-3 mb-8">
-                {prefabFeatures.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <Check className="h-5 w-5 text-green-500 flex-shrink-0" />
-                    <span className="text-foreground">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA Button */}
-              <Link
-                href="/gratis-offerte/aanbouw"
-                className="inline-flex items-center justify-center bg-[#f26522] hover:bg-[#e55511] text-white font-semibold px-8 py-3 rounded-lg transition-colors"
-              >
-                Offerte aanvragen
-              </Link>
-
-              {/* House Image */}
-              <div className="mt-8">
-                <Image
-                  src="/images/uitbouw-house.jpg"
-                  alt="Prefab Aanbouw"
-                  width={400}
-                  height={300}
-                  className="w-full max-w-sm h-auto"
-                />
-              </div>
             </div>
 
-            {/* Prefab: Dakkapel Card */}
-            <div className="border border-gray-200 rounded-2xl p-8">
-              <h2 className="text-2xl font-bold text-foreground mb-4">
-                Prefab: Dakkapel
-              </h2>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Met prefab kies je voor extra woonruimte zonder gedoe. Dankzij onze handige 
-                configurator stel je zelf jouw dakopbouw samen en zie je direct de 
-                mogelijkheden en prijs.
-              </p>
-
-              {/* Features List */}
-              <ul className="space-y-3 mb-8">
-                {prefabFeatures.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <Check className="h-5 w-5 text-green-500 flex-shrink-0" />
-                    <span className="text-foreground">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA Button */}
-              <Link
-                href="/gratis-offerte/dakkapel"
-                className="inline-flex items-center justify-center bg-[#f26522] hover:bg-[#e55511] text-white font-semibold px-8 py-3 rounded-lg transition-colors"
-              >
-                Offerte aanvragen
-              </Link>
-
-              {/* House Image */}
-              <div className="mt-8">
-                <Image
-                  src="/images/dakkapel-house.jpg"
-                  alt="Prefab Dakkapel"
-                  width={400}
-                  height={300}
-                  className="w-full max-w-sm h-auto"
-                />
-              </div>
+            {/* Right Image */}
+            <div className="relative">
+              <Image
+                src="/images/aanbouw-prefab.jpg"
+                alt="3D render van prefab aanbouw met kraan"
+                width={700}
+                height={500}
+                className="w-full h-auto"
+              />
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+      <ChecklistSection title=""
+        items={listItems1}
+        images={images} />
+      <CTABanner title="Offerte aanvragen (formulier)." />
+    </>
   )
 }

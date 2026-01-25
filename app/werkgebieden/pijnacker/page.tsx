@@ -1,131 +1,125 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { ArrowRight, CheckCircle, Sun, Leaf, Home, Thermometer } from "lucide-react"
+import Image from "next/image"
 import type { Metadata } from "next"
+import { CTABanner } from "@/components/aanbouw/cta-banner"
+import { ChecklistSection } from "@/components/checklist-section"
+import { InfoSection } from "@/components/info-section"
 
 export const metadata: Metadata = {
-  title: "Aanbouw Expert Pijnacker | Aanbouw, Uitbouw & Dakkapel",
-  description: "De Aanbouw Expert in Pijnacker. Specialist in aanbouw, uitbouw, dakkapel en opbouw. Vraag nu een gratis offerte aan voor uw project in Pijnacker.",
+  title: "Aanbouw, opbouw & dakkapel in Pijnacker | KM Aanbouw",
+  description: "KM Aanbouw realiseert aanbouwen, dakopbouwen en dakkapellen in Pijnacker en omgeving. Heldere planning, nette afwerking en één aanspreekpunt. Gratis offerte.",
 }
 
-const benefits = [
-  {
-    icon: Sun,
-    title: "Veel Licht",
-    description: "Grote glaspartijen zorgen voor optimale lichtinval.",
-  },
-  {
-    icon: Leaf,
-    title: "Verbinding met Tuin",
-    description: "Geniet van uw tuin, ook bij slecht weer.",
-  },
-  {
-    icon: Home,
-    title: "Extra Woonruimte",
-    description: "Vergroot uw leefruimte met een veelzijdige ruimte.",
-  },
-  {
-    icon: Thermometer,
-    title: "Isolatie",
-    description: "Moderne serres zijn goed geïsoleerd voor jaarrond gebruik.",
-  },
-]
+interface ImageItem {
+  src: string
+  alt: string
+  width: number
+  height: number
+  spanX?: number
+  spanY?: number
+  aspect?: string
+}
 
-const advantages = [
-  "Veel natuurlijk licht",
-  "Verbinding tussen binnen en buiten",
-  "Waardestijging van uw woning",
-  "Veelzijdig gebruik (eethoek, werkplek, lounge)",
-  "Verschillende stijlen mogelijk",
-  "Optioneel met vloerverwarming",
-]
+const listItems1: string[] = [
+  "Uitbouw aan de achterzijde voor een grotere woonkamer of leefkeuken",
+  "Zij-aanbouw of hoekaanbouw voor extra kamer of berging",
+  "Dakopbouw voor extra slaapkamer(s) en badkamer",
+  "Dakkapel voor meer licht en stahoogte op zolder",
+];
 
+
+const images: ImageItem[] = [
+  {
+    src: "/images/project-1.jpg",
+    alt: "Serre project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-2.jpg",
+    alt: "Moderne aanbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-3.jpg",
+    alt: "Veranda project",
+    width: 200,
+    height: 300,
+    spanX: 1,
+    spanY: 2,
+    aspect: "3/4",
+  },
+  {
+    src: "/images/project-4.jpg",
+    alt: "Balkon uitbouw",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-5.jpg",
+    alt: "Dakkapel project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+  {
+    src: "/images/project-1.jpg",
+    alt: "Extra project",
+    width: 200,
+    height: 200,
+    spanX: 1,
+    spanY: 1,
+  },
+];
+const contentItems = [
+  {
+    title: "Ook actief in de omgeving",
+    description:
+      "Nootdorp, Delft, Den Haag, Zoetermeer, Berkel en Rodenrijs, Bleiswijk.",
+  },
+];
 export default function SerrePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-foreground text-background py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      {/* Hero Section */}
+      <section className="py-16 px-4 md:px-8 lg:px-16">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* Left Content */}
             <div>
-              <h1 className="mb-6 text-4xl font-bold md:text-5xl text-balance">
-                Serre
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-8">
+                Aanbouw in Pijnacker? KM Aanbouw bouwt extra ruimte, strak en betrouwbaar.
               </h1>
-              <p className="mb-8 text-lg text-background/80 leading-relaxed">
-                Een serre is de perfecte manier om meer licht en ruimte aan uw woning toe te voegen. 
-                Geniet van uw tuin, ook bij slecht weer, en creëer een veelzijdige ruimte die het hele 
-                jaar door gebruikt kan worden.
+              <p className="text-muted-foreground">
+                Woon je in Pijnacker en wil je vergroten zonder te verhuizen? Wij bouwen aanbouwen/uitbouwen, dakopbouwen en dakkapellen die passen bij jouw woning en woonwensen. We denken mee over indeling, lichtinval, isolatie en afwerking.
               </p>
-              <ul className="mb-8 space-y-3">
-                {advantages.slice(0, 4).map((advantage) => (
-                  <li key={advantage} className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 text-primary" />
-                    <span>{advantage}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <Button size="lg" asChild>
-                  <Link href="/contact">
-                    Offerte Aanvragen
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" asChild className="border-background/30 bg-transparent text-background hover:bg-background/10">
-                  <Link href="/aanbouw/kosten">Kosten Berekenen</Link>
-                </Button>
-              </div>
             </div>
-            <div className="hidden lg:block">
-              <div className="aspect-[4/3] rounded-xl bg-background/10" />
+
+            {/* Right Image */}
+            <div className="relative">
+              <Image
+                src="/images/aanbouw-prefab.jpg"
+                alt="3D render van prefab aanbouw met kraan"
+                width={700}
+                height={500}
+                className="w-full h-auto"
+              />
             </div>
           </div>
         </div>
       </section>
-
-      {/* Benefits */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Voordelen van een Serre</h2>
-            <p className="text-muted-foreground">
-              Waarom kiezen voor een serre aan uw woning
-            </p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((benefit) => (
-              <Card key={benefit.title}>
-                <CardContent className="pt-6">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                    <benefit.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="mb-2 font-semibold">{benefit.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-primary py-20 text-primary-foreground">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-balance">
-            Interesse in een serre?
-          </h2>
-          <p className="mb-8 text-primary-foreground/80">
-            Vraag vandaag nog een vrijblijvende offerte aan.
-          </p>
-          <Button size="lg" variant="secondary" asChild>
-            <Link href="/contact">
-              Gratis Offerte Aanvragen
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-      </section>
+      <ChecklistSection title="Wat we vaak maken in deze regio"
+        items={listItems1}
+        images={images} />
+      <InfoSection items={contentItems} />
+      <CTABanner title="Vraag een gratis offerte aan (met foto’s en globale maten kunnen we snel schakelen)." />
     </>
   )
 }
