@@ -1,87 +1,110 @@
 import Link from "next/link"
-import { Phone, Mail, MapPin } from "lucide-react"
+import { OrionLogo } from "@/components/orion-logo"
+
+const footerLinks = {
+  Services: [
+    { label: "Web Development", href: "/services" },
+    { label: "E-Commerce", href: "/services" },
+    { label: "UI/UX Design", href: "/services" },
+    { label: "Cloud & DevOps", href: "/services" },
+  ],
+  Company: [
+    { label: "About", href: "/about" },
+    { label: "Work", href: "/work" },
+    { label: "Careers", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ],
+  Resources: [
+    { label: "Case Studies", href: "/work" },
+    { label: "Blog", href: "#" },
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms of Service", href: "#" },
+  ],
+}
 
 export function Footer() {
   return (
-    <footer className="m-8 bg-foreground text-background rounded-3xl">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {/* Company Info */}
+    <footer className="border-t border-border/50 px-6 py-16">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
           <div>
-
-            <p className="mb-4 text-sm text-background/70">
-              KM Aanbouw staat voor netjes bouwen en duidelijke afspraken.
-              We werken met heldere oplevermomenten en controleren stap voor stap: fundering, constructie, isolatie, waterdichting en afwerking.
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <OrionLogo size={28} />
+              <span className="font-heading text-lg font-bold text-foreground">
+                Dev<span className="text-primary">Orion</span>
+              </span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Building stellar digital experiences for forward-thinking businesses across the United States.
             </p>
-            <h3 className="mb-4 text-lg font-semibold">Wat je van ons mag verwachten</h3>
-            <div className="mb-4 text-sm text-background/70">
-              <p>Duidelijke offerte en werkbeschrijving</p>
-              <p>Oplevering met opleverpuntenlijst</p>
-              <p>Garantie-afspraken schriftelijk vastgelegd (projectafhankelijk)</p>
+            <div className="mt-6 flex gap-4">
+              {[
+                {
+                  label: "LinkedIn",
+                  path: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z M4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+                },
+                {
+                  label: "X (Twitter)",
+                  path: "M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z",
+                },
+                {
+                  label: "GitHub",
+                  path: "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4 M9 18c-4.51 2-5-2-7-2",
+                },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href="#"
+                  className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  aria-label={social.label}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={social.path} />
+                  </svg>
+                </a>
+              ))}
             </div>
           </div>
 
-          <div>
-            <h3 className="mb-4 text-lg font-semibold">Recensies en klantervaringen</h3>
-            <p className="mb-4 text-sm text-background/70">Klantfeedback zegt veel over samenwerking, netheid en opleverkwaliteit. Op deze pagina vind je ervaringen van klanten die kozen voor KM Aanbouw.
-              CTA: Ook een plan? Vraag een offerte aan.</p>
-          </div>
-
-          {/* Options */}
-          <div>
-            <h3 className="mb-4 text-lg font-semibold">tips, inspiratie en slimme keuzes</h3>
-            <p className="">Onderwerpen die je hier vindt:</p>
-            <ul className="mt-5 flex flex-col gap-2 text-sm text-background/70">
-              <li>
-                Aanbouw kosten & afwerking (casco tot turnkey)
-              </li>
-              <li>
-                Vergunningen en regels (praktisch uitgelegd)
-              </li>
-              <li>
-                Indelingen voor leefkeukens en woonkamers
-              </li>
-              <li>
-                Isolatie, ventilatie en comfort
-              </li>
-            </ul>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="mb-4 text-lg font-semibold">Algemene voorwaarden</h3>
-            <p>Hier vind je onze algemene voorwaarden met afspraken over:</p>
-            <ul className="mt-7 flex flex-col gap-2 text-sm text-background/70">
-              <li>
-                Offertes en prijsafspraken
-              </li>
-              <li>
-                Planning en uitvoering
-              </li>
-              <li>
-                Meer- en minderwerk
-              </li>
-              <li>
-                Oplevering en betaling
-              </li>
-              <li>
-                Garantie en aansprakelijkheid
-              </li>
-              <li>
-                Tip: voeg op de website bij voorkeur een downloadlink/PDF toe.
-              </li>
-            </ul>
-          </div>
+          {/* Link columns */}
+          {Object.entries(footerLinks).map(([heading, links]) => (
+            <div key={heading}>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+                {heading}
+              </h3>
+              <ul className="mt-4 flex flex-col gap-3">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-12 border-t border-background/20 pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 text-sm text-background/70 md:flex-row">
-            <p>&copy; {new Date().getFullYear()} KM aanbouw. Alle rechten voorbehouden.</p>
-            <div className="flex gap-4">
-              <Link href="/privacy" className="hover:text-background">Privacy Policy</Link>
-              <Link href="/voorwaarden" className="hover:text-background">Algemene Voorwaarden</Link>
-            </div>
-          </div>
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-8 md:flex-row">
+          <p className="text-sm text-muted-foreground">
+            {`\u00A9 ${new Date().getFullYear()} DevOrion. All rights reserved.`}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Based in Austin, TX. Serving clients nationwide.
+          </p>
         </div>
       </div>
     </footer>

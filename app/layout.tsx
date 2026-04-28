@@ -1,18 +1,19 @@
 import React from "react"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
-import { LayoutWrapper } from "@/components/layout-wrapper"
+import type { Metadata, Viewport } from 'next'
+import { Inter, Space_Grotesk } from 'next/font/google'
 
-const inter = Inter({ subsets: ["latin"] })
+import './globals.css'
+
+const _inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const _spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
 
 export const metadata: Metadata = {
-  title: "KM Aanbouw | Aanbouw, Opbouw & Dakkapel in heel Nederland",
-  description:
-    "Meer ruimte nodig? KM Aanbouw realiseert prefab en traditionele aanbouwen, dakopbouwen en dakkapellen. Snel gebouwd, strak afgewerkt. Gratis offerte.",
-  keywords: "",
-    generator: 'v0.app'
+  title: 'DevOrion | Web Development Agency',
+  description: 'DevOrion is a premier web development agency building stellar digital experiences. We craft high-performance websites, web applications, and digital solutions for forward-thinking businesses.',
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0a0e17',
 }
 
 export default function RootLayout({
@@ -21,11 +22,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="nl">
-      <body className={`${inter.className} antialiased`}>
-        <LayoutWrapper>{children}</LayoutWrapper>
-        <Analytics />
-      </body>
+    <html lang="en" className={`${_inter.variable} ${_spaceGrotesk.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }
